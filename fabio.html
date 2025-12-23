@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta de Navidad</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #f2f2f2;
+      overflow: hidden;
+    }
+    .login, .carta {
+      background: white;
+      max-width: 600px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    .carta { display: none; }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    /* NIEVE */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <h2>🎄 Carta privada 🎄</h2>
+  <p>Introduce tu contraseña</p>
+  <input type="password" id="password">
+  <br>
+  <button onclick="entrar()">Entrar</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<div class="carta" id="carta">
+  <h1>Feliz Navidad, Jahmila 🎄❤️</h1>
+  <p>
+    Este mensaje es solo para ti.  
+    Gracias por todo lo que aportas a mi vida.
+  </p>
+  <p>
+    Que tengas una Navidad preciosa ✨
+  </p>
+</div>
+
+<script>
+  const CLAVE = "jahmi2024"; // 🔑 CONTRASEÑA DE ESTA PERSONA
+
+  function entrar() {
+    const pass = document.getElementById("password").value;
+    if (pass === CLAVE) {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("carta").style.display = "block";
+    } else {
+      document.getElementById("error").textContent =
+        "Contraseña incorrecta ❌";
+    }
+  }
+
+  // NIEVE
+  function crearNieve() {
+    const snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * window.innerWidth + "px";
+    snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(snow);
+    setTimeout(() => snow.remove(), 5000);
+  }
+  setInterval(crearNieve, 200);
+</script>
+
+</body>
+</html>
